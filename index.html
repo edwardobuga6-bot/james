@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Personal Blog</title>
+    <style>
+        /* Stylish Gray Design */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #e0e0e0;
+            color: #333;
+        }
+        header {
+            background: #888888;
+            color: #fff;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 28px;
+        }
+        .home-image {
+            margin-top: 20px;
+            max-width: 90%;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        nav {
+            background: #ccc;
+            padding: 12px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: #111;
+            margin: 0 18px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #555;
+        }
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 30px auto;
+            padding-bottom: 50px;
+        }
+        h2 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            border-left: 4px solid #555;
+            padding-left: 8px;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        textarea:focus, input:focus {
+            border-color: #555;
+            outline: none;
+        }
+        button {
+            padding: 10px 20px;
+            background: #555;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #333;
+        }
+        .post {
+            background: #fff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        }
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .content {
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            margin-right: 5px;
+            border-radius: 4px;
+        }
+        .edit-btn { background: #777; color: #fff; }
+        .delete-btn { background: #c0392b; color: #fff; }
+        .edit-btn:hover { background: #555; }
+        .delete-btn:hover { background: #a93226; }
+
+        /* Photo Grid */
+        .photo-grid img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: transform 0.3s;
+        }
+        .photo-grid img:hover {
+            transform: scale(1.05);
+        }
+        .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        /* Social Media Icons */
+        .social-icons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .social-icons a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background: #444;
+            transition: background 0.3s, transform 0.3s;
+            font-size: 18px;
+        }
+        .social-icons a:hover {
+            background: #333;
+            transform: translateY(-3px);
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <h1>My Personal Blog</h1>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/1AvrmMsQ9z/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#home" onclick="showPage('home')">Home</a>
+        <a href="#about" onclick="showPage('about')">About Me</a>
+        <a href="#blog" onclick="showPage('blog')">Blog</a>
+        <a href="#photos" onclick="showPage('photos')">Photo Collage</a>
+        <a href="#travel" onclick="showPage('travel')">Travel Gallery</a>
+    </nav>
+
+    <div id="home" class="container page">
+        <h2>Welcome!</h2>
+        <p>This is my personal blog where I share my thoughts and memories.</p>
+        <img src="" alt="Your Home Picture" class="home-image" id="homePic">
+    </div>
+
+    <div id="about" class="container page" style="display:none;">
+        <h2>About Me</h2>
+        <p>I love eating way too much 🍕, play basketball whenever I can 🏀, and find coding super exciting 💻. Oh, and I'm single and ready to mingle 😎.</p>
+    </div>
+
+    <div id="blog" class="container page" style="display:none;">
+        <h2>Create a New Blog Post</h2>
+        <input type="text" id="blogTitle" placeholder="Enter title..." />
+        <textarea id="blogContent" rows="5" placeholder="Write something..."></textarea>
+        <button onclick="savePost()">Save Post</button>
+
+        <h2>Your Posts</h2>
+        <div id="posts"></div>
+    </div>
+
+    <div id="photos" class="container page" style="display:none;">
+        <h2>My Photo Collage</h2>
+        <input type="file" id="photoInput" multiple accept="image/*">
+        <button onclick="addPhotos()">Add Photos</button>
+        <div id="photoGallery" class="photo-grid"></div>
+    </div>
+
+    <div id="travel" class="container page" style="display:none;">
+        <h2>My Travel Pictures</h2>
+        <input type="file" id="travelInput" multiple accept="image/*">
+        <button onclick="addTravelPhotos()">Add Travel Photos</button>
+        <div id="travelGallery" class="photo-grid"></div>
+    </div>
+
+    <script>
+        function showPage(page){
+            document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+            document.getElementById(page).style.display='block';
+        }
+
+        function savePost(){
+            const title=document.getElementById('blogTitle').value;
+            const content=document.getElementById('blogContent').value;
+            if(!title||!content){alert('Complete both fields!'); return;}
+            let posts=JSON.parse(localStorage.getItem('blogPosts'))||[];
+            posts.push({title,content});
+            localStorage.setItem('blogPosts',JSON.stringify(posts));
+            document.getElementById('blogTitle').value='';
+            document.getElementById('blogContent').value='';
+            displayPosts();
+        }
+        function deletePost(i){let posts=JSON.parse(localStorage.getItem('blogPosts'))||[]; posts.splice(i,1); localStorage.setItem('blogPosts',JSON.stringify(posts)); displayPosts();}
+        function editPost(i){let posts=JSON.parse(localStorage.getItem('blogPosts'))||[]; const t=prompt('Edit Title:',posts[i].title); const c=prompt('Edit Content:',posts[i].content); if(t&&c){posts[i].title=t; posts[i].content=c; localStorage.setItem('blogPosts',JSON.stringify(posts)); displayPosts();}}
+        function displayPosts(){const p=document.getElementById('posts'); p.innerHTML=''; let posts=JSON.parse(localStorage.getItem('blogPosts'))||[]; posts.forEach((post,i)=>{const div=document.createElement('div'); div.className='post'; div.innerHTML=`<div class="title">${post.title}</div><div class="content">${post.content}</div><button class="btn-small edit-btn" onclick="editPost(${i})">Edit</button><button class="btn-small delete-btn" onclick="deletePost(${i})">Delete</button>`; p.appendChild(div);});}
+        displayPosts();
+
+        function addPhotos(){let f=document.getElementById('photoInput').files; if(!f.length){alert('Select at least one image.'); return;} let g=JSON.parse(localStorage.getItem('photoGallery'))||[]; for(let file of f){let r=new FileReader(); r.onload=function(e){g.push(e.target.result); localStorage.setItem('photoGallery',JSON.stringify(g)); displayPhotos();}; r.readAsDataURL(file);}}
+        function displayPhotos(){const g=document.getElementById('photoGallery'); g.innerHTML=''; let imgs=JSON.parse(localStorage.getItem('photoGallery'))||[]; imgs.forEach(img=>{let i=document.createElement('img'); i.src=img; g.appendChild(i);});}
+        displayPhotos();
+
+        function addTravelPhotos(){let f=document.getElementById('travelInput').files; if(!f.length){alert('Select at least one image.'); return;} let g=JSON.parse(localStorage.getItem('travelGallery'))||[]; for(let file of f){let r=new FileReader(); r.onload=function(e){g.push(e.target.result); localStorage.setItem('travelGallery',JSON.stringify(g)); displayTravel();}; r.readAsDataURL(file);}}
+        function displayTravel(){const g=document.getElementById('travelGallery'); g.innerHTML=''; let imgs=JSON.parse(localStorage.getItem('travelGallery'))||[]; imgs.forEach(img=>{let i=document.createElement('img'); i.src=img; g.appendChild(i);});}
+        displayTravel();
+    </script>
+</body>
+</html>
